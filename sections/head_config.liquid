@@ -1,0 +1,290 @@
+{%- liquid  
+	assign isShowHTMl = false
+	if template.suffix == 'config' and request.design_mode
+		assign isShowHTMl = true
+	endif 
+ 	assign se_stts = section.settings
+	assign se_blocks = section.blocks 
+ -%}
+{%- if isShowHTMl -%}
+	{{ 'top-head.css' | asset_url | stylesheet_tag }}
+	<div timeline hdt-reveal="slide-in" class="ts4-head">{{ se_stts.header }}</div>
+{%- endif -%} 
+
+<style>
+	{%- for block in se_blocks -%}
+      {%- assign bk_stts = block.settings -%}
+			.ts4-{{ block.type }} {
+			   font-size: {{ bk_stts.size }}px;
+				font-weight: {{ bk_stts.weight }}; 
+			   {%- if bk_stts.ls != 0 %}letter-spacing: {{ bk_stts.ls }}px;{% endif -%}
+			   {%- if bk_stts.lh != 0 %}line-height: {{ bk_stts.lh }}px;{% endif -%}
+		      {%- if bk_stts.space != 0 %}margin-bottom: {{ bk_stts.space }}px;{% endif -%}
+			}
+	{%- endfor -%}
+<endstyle>
+
+{%- schema -%}
+{
+  "name": "Head Config",
+  "tag": "div",
+  "class": "t4s-section t4s-header-config",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Only shown here for preview (not set for all site headings)"
+    },
+    {
+      "type": "paragraph",
+      "content": "—————————————————"
+    },
+    {
+      "type": "select",
+      "id": "design_heading",
+      "label": "+ Design heading",
+      "default": "1",
+      "options": [
+        {
+          "value": "1",
+          "label": "Design 01"
+        },
+        {
+          "value": "2",
+          "label": "Design 02"
+        },
+        {
+          "value": "3",
+          "label": "Design 03"
+        },
+        {
+          "value": "4",
+          "label": "Design 04"
+        },
+        {
+          "value": "5",
+          "label": "Design 05"
+        },
+        {
+          "value": "6",
+          "label": "Design 06 (width line-awesome)"
+        },
+        {
+          "value": "7",
+          "label": "Design 07"
+        },
+        {
+          "value": "8",
+          "label": "Design 08"
+        },
+        {
+          "value": "9",
+          "label": "Design 09"
+        },
+        {
+          "value": "10",
+          "label": "Design 10"
+        },
+        {
+          "value": "11",
+          "label": "Design 11"
+        },
+        {
+          "value": "12",
+          "label": "Design 12"
+        },
+        {
+          "value": "13",
+          "label": "Design 13"
+        },
+        {
+          "value": "14",
+          "label": "Design 14"
+        },
+        {
+          "value": "15",
+          "label": "Design 15"
+        },
+        {
+            "value": "16",
+            "label": "Design 16"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "heading_align",
+      "label": "+ Heading align",
+      "default": "t4s-text-center",
+      "options": [
+        {
+          "value": "t4s-text-start",
+          "label": "Left"
+        },
+        {
+          "value": "t4s-text-center",
+          "label": "Center"
+        },
+        {
+          "value": "t4s-text-end",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "top_heading",
+      "label": "+ Heading",
+      "default": "BEST SELLER"
+    },
+    {
+      "type": "text",
+      "id": "icon_heading",
+      "label": "Enter a name icon [LineAwesome](https://help.shopify.com/)",
+      "info": "Only used for design 6",
+      "default": "las la-gem"
+    },
+    {
+      "type": "textarea",
+      "id": "top_subheading",
+      "label": "+ Subheading",
+      "default": "Top sale in this week"
+    },
+    {
+      "type": "number",
+      "id": "tophead_mb",
+      "label": "+ Space bottom (px)",
+      "info": "The vertical spacing between heading and content",
+      "default": 30
+    }
+  ],
+  "blocks": [
+    {
+      "type": "head",
+      "name": "head",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "color",
+          "id": "color",
+          "label": "Color",
+          "default": "#222"
+        },
+        {
+          "type": "select",
+          "id": "family",
+          "label": "Font family:",
+          "default": "1",
+          "options": [
+            {
+              "value": "1",
+              "label": "Font family #1"
+            },
+            {
+              "value": "2",
+              "label": "Font family #2"
+            },
+            {
+              "value": "3",
+              "label": "Font family #3"
+            }
+          ]
+        },
+        {
+          "type": "range",
+          "id": "size",
+          "min": 10,
+          "max": 100,
+          "step": 1,
+          "label": "Font size",
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "weight",
+          "min": 100,
+          "max": 800,
+          "step": 100,
+          "label": "Font weight",
+          "default": 600
+        },
+        {
+          "type": "range",
+          "id": "lh",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "label": "Line Height",
+          "info": "set is '0' use to default",
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "number",
+          "id": "ls",
+          "label": "Letter spacing (in pixel)",
+          "info": "set is '0' use to default",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "space",
+          "min": 0,
+          "max": 80,
+          "step": 1,
+          "label": "Space bottom",
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "header",
+          "content": "+ Mobile settings:"
+        },
+        {
+          "type": "range",
+          "id": "size_mb",
+          "min": 10,
+          "max": 60,
+          "step": 0.5,
+          "label": "Font size",
+          "unit": "px",
+          "default": 24
+        },
+        {
+          "type": "range",
+          "id": "lh_mb",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "label": "Line Height",
+          "info": "set is '0' use to default",
+          "unit": "px",
+          "default": 0
+        },
+        {
+          "type": "number",
+          "id": "ls_mb",
+          "label": "Letter spacing (in pixel)",
+          "info": "set is '0' use to default",
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "space_mb",
+          "min": 0,
+          "max": 80,
+          "step": 1,
+          "label": "Space bottom",
+          "unit": "px",
+          "default": 0
+        }
+      ]
+    }
+  ],
+  "presets":[
+    {
+      "name":"Head Config"
+    }
+  ]
+}
+{% endschema %}

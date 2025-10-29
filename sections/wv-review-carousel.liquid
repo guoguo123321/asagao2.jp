@@ -1,0 +1,20 @@
+<!--wooview carousel-->
+<div id="review-section-{{ section.id }}">
+    <div class="wooview_section wooview_box wooview-base" data-layout="">
+        <div class="wooview_header">
+            <div class="static-carousel-header">
+                <h2 class="title">{{ section.settings.title | escape }}</h2>
+                <h3 class="sub-title">{{ section.settings.sub_title | escape }}</h3>
+            </div>
+        </div>
+        <div class="wooview_content static_carousel" style="max-width:{{ section.settings.max_width | escape }}px">
+            <div class="carousel-review popup-review-js" review_quantity="{{ section.settings.review_quantity  | escape }}"
+                autoplay_speed="{{ section.settings.autoplay_speed  | times: 1000 | escape }}">
+                <div class="wvloading loader" ><div class="loader-inner ball-pulse"><div></div><div></div><div></div></div></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+{% schema %}{"name": {"en": "Wooview Review Carousel","zh-CN": "Wooview 评论轮播"},"class": "index-section","settings": [{"type": "text","id": "title","label": {"en": "Heading","zh-CN": "标题"},"default": {"en": "WHAT OUR CUSTOMERS SAY","zh-CN": "买家对我们的评论"}},{"type": "text","id": "sub_title","label": {"en": "Sub heading","zh-CN": "子标题"}},{"type": "range","id": "max_width","min": 480,"max": 1920,"step": 40,"unit": "px","label": {"en": "Max width","zh-CN": "设置最大宽度"},"default": 1280},{"type": "range","id": "review_quantity","label": {"en": "Max reviews displayed","zh-CN": "可显示评论的最大数量"},"min": 2,"max": 7,"step": 1,"default": 4,"info": {"en": "The number of reviews displayed is adapted according to the screen width, only one is displayed on the mobile phone","zh-CN": "评论显示数量根据根据屏幕宽度而适应，手机端只显示一个"}},{"type": "range","id": "autoplay_speed","label": {"en": "Rotation interval","zh-CN": "自动播放的时间间隔"},"min": 1,"max": 10,"step": 0.5,"default": 5}],"presets": [{"name": "Wooview Review Carousel","category": "Wooview Sections"}]}{% endschema %}

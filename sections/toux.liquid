@@ -1,0 +1,102 @@
+<style>
+    .toux{
+        width: 100px;
+        height:100px;
+        position:absolute;
+        left: 50%;
+        top:10%;
+        cursor:grab;
+    }
+    .trash{
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translate(-50%,0);
+        width: 410px;
+        height: 450px;
+        z-index: 9;
+    }
+  @media screen and (max-width:768px){
+      .toux{
+        width: 100px;
+        height:100px;
+        position:absolute;
+        left: 10%;
+        top:10%;
+        cursor:grab;
+    }
+    .trash{
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translate(-50%,0);
+        width: 70vw;
+        height: 40vh;
+        z-index: 9;
+    }
+  }
+</style>
+    {% comment %} <img src="https://cdn.shopify.com/s/files/1/0773/2831/8748/files/20231010155739.jpg?v=1696930999" alt="" class="toux">
+    <img src="https://cdn.shopify.com/s/files/1/0773/2831/8748/files/20231010155739.jpg?v=1696930999" alt="" class="toux" style="left: 15%;top: 20%;">
+    <img src="https://cdn.shopify.com/s/files/1/0773/2831/8748/files/20231010155739.jpg?v=1696930999" alt="" class="toux" style="left: 55%;top: 20%;">
+    <img src="https://cdn.shopify.com/s/files/1/0773/2831/8748/files/20231010155739.jpg?v=1696930999" alt="" class="toux" style="left: 37%;top: 30%;">
+    <img src="https://cdn.shopify.com/s/files/1/0773/2831/8748/files/20231010155739.jpg?v=1696930999" alt="" class="toux" style="left: 55%;top: 6%;">
+    <img src="https://cdn.shopify.com/s/files/1/0773/2831/8748/files/20231010155739.jpg?v=1696930999" alt="" class="toux" style="left: 28%;top: 9%;">
+    <img src="https://cdn.shopify.com/s/files/1/0773/2831/8748/files/59249fa07ef2e_610.png?v=1696930990" alt="" class="trash"> {% endcomment %}
+    {% render 'video-element', video: section.settings.video %}
+    <script>
+    {% comment %} var img = document.querySelectorAll('.toux');
+    var trash = document.querySelector('.trash');
+
+    for(let i = 0;i<img.length;i++){
+        img[i].addEventListener('click',function(){
+            console.log(img)
+            document.addEventListener('mousemove',function(e){
+                var x = e.pageX;
+                var y = e.pageY;
+                // console.log(this.getAttribute('index'))
+                img[i].style.left = x -50 +'px';
+                img[i].style.top = y -50 +'px';
+                // console.log(img)
+            })
+            trash.addEventListener('click',function(e){
+                img[i].style.display = 'none';
+            })
+        })
+    } {% endcomment %}
+            // for(let i = 0;i<img.length;i++){
+            // img[i].addEventListener('touchstart',function(e){
+                // console.log(111)
+                // var x = e.pageX;
+                // var y = e.pageY;
+                // console.log(this.getAttribute('index'))
+                // img[i].style.left = x -50 +'px';
+                // img[i].style.top = y -50 +'px';
+                // console.log(img)
+                // img[i].addEventListener('touchmove',function(e){
+                //     var x = e.pageX;
+                //     var y = e.pageY;
+                //     // console.log(this.getAttribute('index'))
+                //     img[i].style.left = x -50 +'px';
+                //     img[i].style.top = y -50 +'px';
+                //     // console.log(img)
+                // })
+                // trash.addEventListener('click',function(e){
+                //     img[i].style.display = 'none';
+                // })
+            // })
+        // }
+</script>
+{% schema %}
+  {
+    "name": "toux",
+    "settings": [
+      {"type": "video","label": "video","id": "video"}
+    ],
+    "presets":[
+      {
+        "name":"toux"
+      }
+    ]
+  }
+{% endschema %}

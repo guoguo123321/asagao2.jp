@@ -1,0 +1,53 @@
+{% liquid
+  assign se_stts = section.settings
+  assign set_blo = section.blocks
+  assign stt_layout = se_stts.layout
+  if stt_layout == 'container'
+    assign html_layout = '<div class="container">__</div>' | split: '__'
+  else
+    assign html_layout = '__' | split: '__'
+  endif
+  assign header = set_blo | where:"type","col"
+  assign item = set_blo | where:"type","item"
+%}
+<style>
+  .header-image{text-align:center;}
+  .header-title{text-align:center;}
+</style>
+<div class="head-box">
+  {{-html_layout[0]-}}
+    <div class="ts4-head">{{ se_stts.header }}</div>
+  {{-html_layout[1]-}}
+</div>
+{% schema %}
+  {
+    "name": "head",
+    "settings": [
+      {"type": "select","id": "layout","label": "layout","default":"t4s-container",
+        "options": [
+          {"label":"t4s-container","value": "t4s-container"},
+          {"label":"wrapped container","value": "wrapped-container"},
+        ]
+      },
+      {"type": "header","content": "1. Heading options"},
+      {"type": "html","id": "header","label": "+ Heading","default": "index-blog heading"},
+    
+      {"type": "header","content": "+ Design pc options"},
+      {"type": "text","id": "mg","label": "Margin","info":"Margin top, margin right, margin bottom, margin left. If you not use to blank","default": "0px,0px,0px,0px"},
+      {"type": "text","id": "pd","label": "Padding","info":"Padding top, padding right, padding bottom, padding left. If you not use to blank","default": "0px,0px,0px,0px"},
+    
+      {"type": "header","content": "+ Design Tablet Options"},
+      {"type": "text","id": "mg_tb","label": "Margin","default": "0px,0px,0px,0px"},
+      {"type": "text","id": "pd_tb","label": "Padding","default": "0px,0px,0px,0px"},
+    
+      {"type": "header","content": "+ Design mobile options"},
+      {"type": "text","id": "mg_mb","label": "Margin","default": "0px,0px,0px,0px"},
+      {"type": "text","id": "pd_mb","label": "Padding","default": "0px,0px,0px,0px"},
+    ],
+    "presets":[
+      {
+        "name":"head"
+      }
+    ]
+  }
+{% endschema %}

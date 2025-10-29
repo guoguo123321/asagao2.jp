@@ -1,0 +1,440 @@
+{{ 'swiper.css' | asset_url | stylesheet_tag }}
+<style>
+    /* .swiper {
+        max-width: 100%;
+    } */
+    .comment_show{
+      display:block!important;
+    }
+    .comment_hidden{
+      display:none!important;
+    }
+    .comment-swiper-box{
+      /* display:grid;
+      grid-template-columns:repeat(3,3fr);
+      grid-column-gap: 30px; */
+      margin-top: 30px;
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+    .comment-swiper-item{
+      padding: 40px 15px 15px 15px;
+      box-shadow: 0px 0px 8px 4px #0000000a;
+      position:relative;
+      background-color: #ffffff;
+      height:300px;
+    }
+  .comment-swiper-item .comment-content{
+    display:-webkit-box;
+    -webkit-box-orient:vertical;
+    -webkit-line-clamp:8;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    text-align: center;
+  }
+  .comment-swiper-item .comment-author{
+      margin: 20px 0;
+      text-align:center;
+      font-weight: bold;
+      position: absolute;
+      bottom: 0px;
+      left: 50%;
+      transform: translate(-50%, 0px);
+  }
+  .comment-swiper-item img{
+    width:80px;
+    height:80px;
+    position:absolute;
+    left:50%;
+    top:-46px;
+    transform:translate(-50%,0);
+    border-radius: 50%;
+    border: 5px solid #fff;
+  }
+ .comment-prev{
+    left:0%!important;
+  }
+  .comment-next{
+    right:0%!important;
+  } 
+  .comment-next, .comment-prev{
+    /* top: 40%!important; */
+    /* display:none; */
+  }
+  .comment-next:after, .comment-prev:after{
+      color: rgba(0,0,0,0.6);
+      background-color: rgba(0,0,0,4%);
+      font-size: 14px;
+      font-weight:600;
+      border-radius: 50%;
+      padding: 5px 8px;
+      text-align: center;
+    } 
+  {% comment %} .swiper-desktop{
+    display:block;
+  }
+  .swiper-modile{
+    display:none;
+  } {% endcomment %}
+  .comment_mask_modal{
+    display:none;
+    background-color:rgba(0,0,0,0.2);
+    z-index:9;
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    bottom:0;
+  }
+  .comment_mask{
+    z-index:1;
+    background-color:#ffffff;
+    max-width:600px;
+    position:fixed;
+    top:40%;
+    left:50%;
+    transform:translate(-50%,-40%);
+    border-radius:10px;
+    padding: 50px 30px 50px 30px;
+    text-align: center;
+    pointer-events:none;
+  }
+  .comment_mask div:last-child{
+    font-weight: 600;
+  }
+  .comment_mask::after{
+    content:"x";
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    position:absolute;
+    right:13px;
+    top:-13px;
+    font-size:30px;
+    cursor: pointer;
+    pointer-events:auto;
+  }
+  @media screen and (max-width:768px){
+    .swiper-desktop{
+        /* width: 181.5px!important; */
+        /* margin-right: -8px!important; */
+    }
+    .comment_swiper_container{
+      padding:10px;
+    }
+      .comment-swiper-item img{
+        width:40px;
+        height:40px;
+        position:absolute;
+        left:50%;
+        top:-21px;
+        transform:translate(-50%,0);
+        border-radius: 50%;
+        border: 5px solid #fff;
+    }
+    .comment-swiper-box{
+      /* display:grid;
+      grid-template-columns:repeat(1,1fr);
+      grid-column-gap: 15px; */
+      margin-top: 20px;
+      margin-left: 0px;
+      margin-right: 0px;
+      padding-left: 2px;
+      padding-right: 2px;
+    }
+    /* .comment-swiper-item{
+      box-shadow: 0px 0px 8px 4px #0000000a;
+    } */
+    .comment-next:after, .comment-prev:after{
+      color: rgba(0,0,0,0.6);
+      background-color: rgba(0,0,0,4%);
+      font-size: 10px;
+      border-radius: 50%;
+      padding: 5px 8px;
+      text-align: center;
+    }
+    .comment-swiper-item .comment-content {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 8;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 20px;
+      font-size: 15px;
+    }
+    .comment-swiper-item {
+      padding: 15px 10px 15px 10px;
+      box-shadow: 0px 0px 8px 4px #0000000a;
+      position: relative;
+      background-color: #ffffff;
+      height: 210px;
+      /* width:50vw; */
+    }
+    /* .comment-next:after,.comment-prev:after{
+      opacity:0;
+    }
+    .swiper-wrapper:hover .comment-next:after,.swiper-wrapper:hover .comment-prev:after{
+      opacity:1;
+    } */
+    .comment-swiper-item .comment-author {
+      margin: 10px 0;
+      text-align: center;
+      font-weight: bold;
+      position: absolute;
+      bottom: 0px;
+      left: 50%;
+      transform: translate(-50%, 0px);
+      font-size: 12px;
+    }
+    #comment_swiper{
+      height:300px;
+      padding: 0 5px 0 5px;
+    }
+    /* .swiper-desktop{
+      display:none;
+    }
+    .swiper-modile{
+      display:block;
+    } */
+    .comment_mask{
+      z-index:1;
+      background-color:#ffffff;
+      max-width:75%;
+      width: 75%;
+      position:fixed;
+      top:40%;
+      left:50%;
+      transform:translate(-50%,-40%);
+      border-radius:10px;
+      padding: 20px 15px 20px 15px;
+      text-align: center;
+      pointer-events:none;
+    }
+  .comment_mask::after{
+    content:"x";
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    position:absolute;
+    right:13px;
+    top:-13px;
+    font-size:30px;
+    cursor: pointer;
+    pointer-events:auto;
+  }
+    .comment-next, .comment-prev{
+      top: 40%!important;
+    }
+  }
+</style>
+<div class="container comment_swiper_container" style="margin:50px auto;">
+  <div class="heading h2" style="color:{{ section.settings.header_color }};font-size:28px;text-align: center;font-weight:600;">{{ section.settings.header }}</div>
+  <div style="text-align:center;"><span  style="display:inline-block;width:100px;height:3px;background-color:{{ section.settings.header_color }};"></span></div>
+  <div style="font-size:16px;text-align: center;">{{ section.settings.subheader }}</div>
+  <div class="swiper" id="comment_swiper">
+      <div class="swiper-wrapper">
+        {% for block in section.blocks %}
+         {% assign blo_setts = block.settings %}
+          <div class="swiper-slide swiper-desktop" style="height:400px;">
+              <div class="comment-swiper-box">
+                  {% if blo_setts.content1 != blank %}
+                  <div class="comment-swiper-item comment-swiper-item1">
+                    {% if blo_setts.image1 %}
+                      <img src="{{ blo_setts.image1 | image_url }}">
+                    {% endif %}
+                    <div class="comment-content">{{ blo_setts.content1 }}</div>
+                    <div class="comment-author">{{ blo_setts.comment_author1 }}</div>
+                  </div>
+                {% endif %}
+              </div>
+          </div>
+
+          {% endfor %}
+      </div>
+      <!-- 如果需要分页器 -->
+      <!-- <div class="swiper-pagination"></div> -->
+      
+      <!-- 如果需要导航按钮 -->
+      <div class="swiper-button-prev comment-prev"></div>
+      <div class="swiper-button-next comment-next"></div>
+      
+      <!-- 如果需要滚动条 -->
+      <!-- <div class="swiper-scrollbar"></div> -->
+  </div>
+</div>
+<div class="comment_mask_modal">
+  <div class="comment_mask">
+  </div>
+</div>
+{{ 'swiper.js' | asset_url | script_tag }}
+<script>        
+    var mySwiper = new Swiper ('#comment_swiper', {
+          slidesPerView : 3,  
+          direction: 'horizontal', // 垂直切换选项
+          loop: true, // 循环模式选项
+          spaceBetween: 10,
+          
+          // 如果需要分页器
+          pagination: {
+            el: '.swiper-pagination',
+            clickable: true
+          },
+          
+          // 如果需要前进后退按钮
+          navigation: {
+            nextEl: '.swiper-button-next',
+            prevEl: '.swiper-button-prev',
+          },
+          
+          // 如果需要滚动条
+          scrollbar: {
+            el: '.swiper-scrollbar',
+          },
+          breakpointsBase: 'container',
+          breakpoints: { 
+            0: {  //当屏幕宽度大于等于320
+              slidesPerView: 2,
+              spaceBetween: 10
+            },
+            320: {  //当屏幕宽度大于等于320
+              slidesPerView: 2,
+              spaceBetween: 10
+            },
+            768: {  //当屏幕宽度大于等于768 
+              slidesPerView: 2,
+              spaceBetween: 10
+            },
+            769: {  //当屏幕宽度大于等于768 
+              slidesPerView: 3,
+              spaceBetween: 20
+            },
+            1280: {  //当屏幕宽度大于等于1280
+              slidesPerView: 3,
+              spaceBetween: 20
+            }
+          },
+          on:{
+            tap:function() {
+                var activeSlide = mySwiper.clickedSlide;
+                console.log(activeSlide)
+                // console.log(mySwiper.activeIndex)  comment_mask_modal
+                // document.querySelector('.comment_mask_modal').className = 'comment_mask_modal comment_show';
+                 var comment_mask_modal = document.querySelector('.comment_mask_modal')
+                comment_mask_modal.style.display = 'block';
+                var comment_mask = document.querySelector('.comment_mask');
+                // comment_mask.className = 'comment_mask comment_show';
+                comment_mask.innerHTML= ""
+                    var commentContent = activeSlide.getElementsByClassName('comment-content')[0];
+                    var commentAuthor = activeSlide.getElementsByClassName('comment-author')[0];
+          
+                    var divs = document.createElement("div");
+                    divs.innerHTML = commentContent.innerHTML;
+                    var divs2 = document.createElement("div");
+                    divs2.innerHTML = commentAuthor.innerHTML;
+
+                    // var iccon_error = document.createElement('span');
+                    // iccon_error.innerHTML = `x`;
+                    // iccon_error.setAttribute('class','iccon-error');
+                    // comment_mask.appendChild(iccon_error);
+              
+                    comment_mask.appendChild(divs);
+                    comment_mask.appendChild(divs2); 
+            }
+          }
+        })
+    // mySwiper.on('click', );
+        //   
+        // autoplay: {
+        //     delay: 5000,
+        //     disableOnInteraction: false
+        // },
+        // speed: 700,
+        // allowTouchMove: true,
+        // lazy: {
+        //     loadPrevNext: true,
+        //     loadPrevNextAmount: 3
+        // },
+        // centeredSlides: true,
+        // spaceBetween: 16,
+        // slidesOffsetBefore: 0,
+        // loop: true,
+        // slidesPerView: 'auto',
+        
+        // autoplay:2500, //开启自动翻页功能
+        // autoplayDisableOnInteraction:true,     
+        // }).comment_mask::after{
+  var error = document.querySelector('.comment_mask');
+  var comment_mask_modal = document.querySelector('.comment_mask_modal');
+  error.addEventListener('click',function(){
+    comment_mask_modal.style.display = 'none';
+    // e.stopPropagation();
+  });
+</script>
+{% schema %}
+  {
+    "name": "comment_swiper",
+    "settings": [
+      {
+        "type":"richtext",
+        "id":"header",
+        "label":"header"
+      },
+      {
+        "type":"color",
+        "id":"header_color",
+        "label":"header color"
+      },
+      {
+        "type":"richtext",
+        "id":"subheader",
+        "label":"subheader"
+      }
+    ],
+    "blocks":[
+      {
+        "name":"item",
+        "type":"column",
+        "settings":[
+          {
+            "type":"header",
+            "content":"first comment"
+          },
+          {
+            "type":"image_picker",
+            "id":"image1",
+            "label":"image1"
+          },
+          {
+            "type":"richtext",
+            "id":"content1",
+            "label":"content"
+          },
+          {
+            "type":"richtext",
+            "id":"comment_author1",
+            "label":"comment author"
+          }
+        ]
+      }
+    ],
+    "presets":[
+      {
+        "name":"comment_swiper",
+        "blocks":[
+          {
+            "type":"column"
+          },
+          {
+            "type":"column"
+          },
+          {
+            "type":"column"
+          },
+          {
+            "type":"column"
+          }
+        ]
+      }
+    ]
+  }
+{% endschema %}

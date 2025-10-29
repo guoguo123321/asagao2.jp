@@ -1,0 +1,273 @@
+<div class="two-marquee-block"
+     style="--item-gap: {{ section.settings.item_gap }}px;"
+     data-padding-mobile="{{ section.settings.padding_mobile }}"
+     data-margin-mobile="{{ section.settings.margin_mobile }}">
+
+  {%- comment -%} 区块 1 {%- endcomment -%}
+  {% assign has1 = false %}
+  {% for block in section.blocks %}
+    {% if block.settings.which == 'marquee_1' and block.settings.image != blank %}
+      {% assign has1 = true %}
+    {% endif %}
+  {% endfor %}
+
+  {% if has1 %}
+    <div class="marquee-wrapper marquee-wrapper-1">
+      <div class="marquee-track {% if section.settings.direction_1 == 'right' %}marquee-right{% endif %}"
+           style="animation-duration: {{ section.settings.speed_1 }}s;">
+        {% for block in section.blocks %}
+          {% if block.settings.which == 'marquee_1' and block.settings.image != blank %}
+            <div class="marquee-item">
+              <img src="{{ block.settings.image | image_url: width: 800 }}">
+            </div>
+          {% endif %}
+        {% endfor %}
+        {% comment %} {# 复制一次以实现无缝循环 #} {% endcomment %}
+        {% for block in section.blocks %}
+          {% if block.settings.which == 'marquee_1' and block.settings.image != blank %}
+            <div class="marquee-item">
+              <img src="{{ block.settings.image | image_url: width: 800 }}">
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {%- comment -%} 区块 2 {%- endcomment -%}
+  {% assign has2 = false %}
+  {% for block in section.blocks %}
+    {% if block.settings.which == 'marquee_2' and block.settings.image != blank %}
+      {% assign has2 = true %}
+    {% endif %}
+  {% endfor %}
+
+  {% if has2 %}
+    <div class="marquee-wrapper marquee-wrapper-2">
+      <div class="marquee-track {% if section.settings.direction_2 == 'right' %}marquee-right{% endif %}"
+           style="animation-duration: {{ section.settings.speed_2 }}s;">
+        {% for block in section.blocks %}
+          {% if block.settings.which == 'marquee_2' and block.settings.image != blank %}
+            <div class="marquee-item">
+              <img src="{{ block.settings.image | image_url: width: 800 }}" >
+            </div>
+          {% endif %}
+        {% endfor %}
+        {% comment %} {# 复制一次以实现无缝循环 #} {% endcomment %}
+        {% for block in section.blocks %}
+          {% if block.settings.which == 'marquee_2' and block.settings.image != blank %}
+            <div class="marquee-item">
+              <img src="{{ block.settings.image | image_url: width: 800 }}" >
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+<style>
+  .two-marquee-blocks {
+    box-sizing: border-box;
+    background: var(--bg);
+    padding: var(--padding-pc);
+    margin: var(--margin-pc);
+    width: 100%;
+  }
+
+  .marquee-wrapper {
+    overflow: hidden;
+    width: 100%;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    width: max-content;
+    animation: scroll-left linear infinite;
+    will-change: transform;
+    
+  }
+
+  .marquee-track.marquee-right {
+    animation-name: marquee-right;
+  }
+
+  .marquee-item {
+    flex: none;
+    margin-right: var(--item-gap);
+    border-radius: 20px;
+    overflow:hidden;
+    width: 395px;
+    height: 305px
+  }
+  .marquee-item img {
+    display: block;
+    height: var(--item-height);
+    object-fit: contain;
+    pointer-events: auto;
+    width: 100%;
+    position: relative;
+    top: 50%;
+    transform: translate(0px, -50%);
+  }
+
+  .marquee-wrapper:hover .marquee-track,
+  .marquee-track:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes scroll-left {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+  @keyframes marquee-right {
+    0%   { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+  }
+
+
+  @media (max-width: 768px) {
+    .two-marquee-blocks {
+      padding: var(--padding-pc);
+      margin: var(--margin-pc);
+    }
+    .marquee-item {
+      width: 180px;
+      height: 139px
+    }
+  }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+    var container = document.querySelector('.two-marquee-blocks');
+    {% comment %} if (!container) return; {% endcomment %}
+
+    var paddingMobile = container.getAttribute('data-padding-mobile');
+    var marginMobile = container.getAttribute('data-margin-mobile');
+    if (paddingMobile) container.style.setProperty('--padding-mobile', paddingMobile);
+    if (marginMobile) container.style.setProperty('--margin-mobile', marginMobile);
+
+    function applyResponsiveVars() {
+        if (window.innerWidth <= 768) {
+        if (container.style.getPropertyValue('--padding-mobile')) {
+            container.style.setProperty('--padding-pc', container.style.getPropertyValue('--padding-mobile'));
+        }
+        if (container.style.getPropertyValue('--margin-mobile')) {
+            container.style.setProperty('--margin-pc', container.style.getPropertyValue('--margin-mobile'));
+        }
+        } else {
+        container.style.setProperty('--padding-pc', '{{ section.settings.padding_pc }}');
+        container.style.setProperty('--margin-pc', '{{ section.settings.margin_pc }}');
+        }
+    }
+
+    applyResponsiveVars();
+    window.addEventListener('resize', applyResponsiveVars);
+    });
+</script>
+
+
+{% schema %}
+{
+  "name": "marquee-blocks",
+  "settings": [
+    {
+      "type": "text",
+      "id": "padding_mobile",
+      "label": "移动端 Padding（例如：20px 10px）",
+      "default": "20px 10px"
+    },
+    {
+      "type": "text",
+      "id": "margin_mobile",
+      "label": "移动端 Margin（例如：20px auto）",
+      "default": "20px auto"
+    },
+
+    {
+      "type": "select",
+      "id": "direction_1",
+      "label": "区块 1 滚动方向",
+      "options": [
+        { "value": "left", "label": "向左" },
+        { "value": "right", "label": "向右" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "speed_1",
+      "label": "区块 1 滚动速度（秒，数值越小越快）",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "default": 20
+    },
+
+    {
+      "type": "select",
+      "id": "direction_2",
+      "label": "区块 2 滚动方向",
+      "options": [
+        { "value": "left", "label": "向左" },
+        { "value": "right", "label": "向右" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "speed_2",
+      "label": "区块 2 滚动速度（秒，数值越小越快）",
+      "min": 5,
+      "max": 60,
+      "step": 1,
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "item_gap",
+      "label": "图片间距（px）",
+      "min": 0,
+      "max": 80,
+      "default": 20
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image_item",
+      "name": "图片项",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "图片"
+        },
+        {
+          "type": "select",
+          "id": "which",
+          "label": "属于哪个滚动区块",
+          "options": [
+            { "value": "marquee_1", "label": "区块 1" },
+            { "value": "marquee_2", "label": "区块 2" }
+          ],
+          "default": "marquee_1"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "marquee-blocks",
+      "blocks": [
+        { "type": "image_item" },
+        { "type": "image_item" }
+      ]
+    }
+  ]
+}
+{% endschema %}

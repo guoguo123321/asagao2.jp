@@ -1,0 +1,19 @@
+{% comment %} 
+用法 {% render "video-element",video:video,aspect_ratio:宽高比，alt:'',class:'' %}
+{% endcomment %}
+
+{% assign aspect_ratio_set = aspect_ratio | default: video.aspect_ratio %}
+
+<div class="feature-row__image-wrapper {{ class }}">
+    <div style="aspect-ratio: {{ aspect_ratio_set }};" data-image-loading-animation>
+        <div class="feature-row__image">
+          <video class="{{ class }} video-lazyload" 
+             width="100%" loop="loop" muted 
+             loop x5-playsinline="true" playsinline="true"
+             video-title="{{ videoTitle }}" aria-label="{{ ariaLabel }}"
+             autoplay webkit-playsinline="true"> 
+             <source data-src="{{ video.sources[1].url }}">
+           </video>
+        </div>
+    </div>
+</div>

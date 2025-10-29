@@ -1,0 +1,52 @@
+{% liquid
+  assign se_stts = section.settings
+  assign set_blo = section.blocks
+  assign stt_layout = se_stts.layout
+  if stt_layout == 't4s-container'
+    assign html_layout = '<div class="t4s-container">__</div></div>' | split: '__'
+  elsif stt_layout == 'container'
+    assign html_layout = '<div class="container">__</div>' | split: '__'
+  elsif stt_layout == 'container-1400'
+    assign html_layout = '<div class="container-1400">__</div>' | split: '__'
+  else
+    assign html_layout = '__' | split: '__'
+  endif
+  assign header = set_blo | where:"type","col"
+  assign item = set_blo | where:"type","item"
+%}
+
+<div class="img-box-banner t4s-section-inner" id="{{ section.id }}">
+  {{- html_layout[0] -}}
+  <!-- <img src="{{ se_stts.image | image_url }}"> -->
+  {{ 'product-1' | placeholder_svg_tag }}
+    <img src="{{ 'zw.jpg' | asset_url }}" data-src="{{ se_stts.image2 | image_url }}" loading="lazy"class="lazyload" width="50" height="50">
+ {{- html_layout[1] -}}
+</div>
+<script>
+  // 使用 Intersection Observer 实现懒加载
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const img = entry.target;
+        img.src = img.dataset.src;
+        observer.unobserve(img);
+      }
+    });
+  });
+   
+  document.querySelectorAll('.lazyload').forEach(img => {
+    observer.observe(img);
+  });
+</script>
+{% schema %}
+  {
+    "name": "img",
+    "settings": [
+      {"type": "image_picker","id": "image1","label": "image loader"}, 
+      {"type": "image_picker","id": "image2","label": "image"}, 
+    ],
+    "presets":[
+      {"name":"img"}
+    ]
+  }
+{% endschema %}

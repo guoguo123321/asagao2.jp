@@ -1,0 +1,538 @@
+<style>
+  .section-home-athletes {
+    margin-bottom: 96px;
+  }
+  .section-home-athletes .home-athletes-container {}
+  .section-home-athletes .home-athletes-container h2 {
+    color: #2F2F2F;
+    font-family: var(--Shokz-Sans-Display, "Shokz Sans Display");
+    font-size: var(--fontSize-28, 28px);
+    line-height: 110%;
+    margin-bottom: 48px;
+  }
+  {% comment %} 标题模块 {% endcomment %}
+  .section-home-athletes .athletes-title-list {
+    margin-bottom: 32px;
+  }
+  .section-home-athletes .title-wrapper {
+    display: flex;
+    align-items: center;
+    position: relative;
+    gap: 96px;
+  }
+  .section-home-athletes .title-wrapper:after {
+    content: '';
+    width: 100%;
+    height: 2px;
+    background-color: #E5E5E5;
+    position: absolute;
+    bottom: 0;
+    z-index: -1;
+  }
+  .section-home-athletes .title-item {
+    color: #BABABA;
+    font-family: "Shokz Sans Text";
+    font-size: var(--fontSize-20, 20px);
+    font-style: normal;
+    font-weight: 400;
+    line-height: 120%;
+    padding-bottom: 16px;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+  }
+  .section-home-athletes .title-item.active {
+    color: #2F2F2F;
+    border-bottom: 2px solid #2F2F2F;
+  }
+  {% comment %} 标题模块 {% endcomment %}
+   
+  {% comment %} 轮播模块 {% endcomment %}
+  .section-home-athletes .swiper-container {
+    display: none;
+  }
+  .section-home-athletes .swiper-container.active {
+    display: block;
+  }
+  .section-home-athletes .swiper-slide {
+    position: relative;
+  }
+  .section-home-athletes .swiper-slide.swiper-slide-active{animation: swiperPlatefadeInUp 0.6s 0.1s ease forwards;}
+  .section-home-athletes .athletes-content {
+    position: absolute;
+    left: 32px;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 400px;
+    z-index: 9;
+    --athletes-text: #fff;
+    --athletes-border: #ffffff80;
+    --athletes-bg: #ffffff40;
+  }
+  .section-home-athletes .swiper-slide.black-slide .athletes-content {
+    --athletes-text: #050505;
+    --athletes-border: #A3A3A3;
+    --athletes-bg: #9d9d9d40;
+  }
+  .section-home-athletes .athletes-content .athletes-content-title {    
+    color: var(--athletes-text, #fff);
+    font-family: var(--Shokz-Sans-Display, "Shokz Sans Display");
+    font-size: var(--fontSize-28, 28px);
+    font-style: normal;
+    font-weight: var(--fontWeight-medium, 400);
+    line-height: 110%;
+    margin-bottom: 4px;
+    margin-top:0;
+  }
+  .section-home-athletes .athletes-content .athletes-subheader p{
+    font-family: var(--Shokz-Sans-Text, "Shokz Sans Text");font-size: var(--fontSize-14, 14px);line-height: 130%;margin-bottom: 12px;color:#ffffff;margin-top:0;
+  }
+  .section-home-athletes .athletes-content .athletes-subheader p strong {font-weight:400;}
+  .section-home-athletes .athletes-content .athletes-content-content {    
+    color: var(--athletes-text, #fff);
+    font-family: var(--Shokz-Sans-Text, "Shokz Sans Text");
+    font-size: var(--fontSize-16, 16px);
+    font-style: normal;
+    font-weight: var(--fontWeight-regular, 400);
+    line-height: 130%;
+    margin: 0px 0px 24px;
+    opacity: 0.8;
+  }
+  .section-home-athletes .athletes-content .athletes-content-content strong {font-weight:400;}
+  .section-home-athletes .athletes-content .more-btn {    
+    display: inline-flex;
+    padding: 8px 12px 4px 12px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 4px;
+    border: 1px solid var(--athletes-border, #ffffff80);
+    color: var(--athletes-text, #fff);
+    font-family: var(--Shokz-Sans-Display, "Shokz Sans Display");
+    font-size: var(--fontSize-15, 15px);
+    font-style: normal;
+    font-weight: var(--fontWeight-medium, 400);
+    line-height: 130%;
+    text-transform: capitalize;
+    margin-bottom: 60px;
+  }
+  .section-home-athletes .athletes-content .more-btn p{margin:0;} 
+  .section-home-athletes .product-btn {    
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    border-radius: 52px;
+    border: 1.143px solid rgba(255, 255, 255, 0.40);
+    background: var(--athletes-bg, #ffffff40);
+    backdrop-filter: blur(11.428570747375488px);
+    {% comment %} max-width: 236px; {% endcomment %}
+    box-sizing: border-box;
+  }
+  .section-home-athletes .product-btn .feature-row__image-wrapper {
+    {% comment %} width: 52px;
+    height: 52px; {% endcomment %}
+    flex-shrink: 0;
+    border-radius: 52px;
+    margin: 0px 12px 0px 0px;
+  }
+  .section-home-athletes .product-btn .product-name {    
+    color: var(--athletes-text, #fff);
+    font-family: var(--Shokz-Sans-Text, "Shokz Sans Text");
+    font-size: var(--fontSize-15, 15px);
+    font-style: normal;
+    font-weight: var(--fontWeight-regular, 400);
+    line-height: 130%;
+    margin: 0px 19px 2px 0px;
+  }
+  .section-home-athletes .product-btn .product-price {    
+    color: var(--athletes-text, #fff);
+    font-family: var(--Shokz-Sans-Text, "Shokz Sans Text");
+    font-size: var(--fontSize-15, 15px);
+    font-style: normal;
+    font-weight: var(--fontWeight-regular, 400);
+    line-height: 130%;
+    margin: 0;
+  }
+  .section-home-athletes .product-btn>svg path {
+    fill: var(--athletes-text, #fff);
+  }
+  {% comment %} 轮播模块 {% endcomment %}
+
+  {% comment %} swiper组件样式 {% endcomment %}
+  .section-home-athletes .common-swiper-media {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-top: 32px;
+  }
+  {% comment %} 分页器样式 {% endcomment %}
+  .section-home-athletes .common-swiper-media .common-swiper-pagination {
+    position: unset;
+    width: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-home-athletes .common-swiper-media .common-swiper-pagination .swiper-pagination-bullet {
+    width: 6px;
+    height: 6px;
+    border-radius: 10px;
+    background: var(--icon-quaternary, #BABABA);
+    margin: 0;
+    opacity: 1;
+    transition: width .3s, color .3s
+  }
+  .section-home-athletes .common-swiper-media .common-swiper-pagination .swiper-pagination-bullet-active {
+    width: 32px;
+    background: var(--font-white, #000);
+  }
+  {% comment %} 导航按钮样式 {% endcomment %}
+  .section-home-athletes .common-swiper-button-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-home-athletes .common-swiper-button-container .common-swiper-button {
+    position: unset;
+    width: unset;
+    height: unset;
+    margin-top: unset;
+  }
+  .section-home-athletes .common-swiper-button-container .common-swiper-button:after {
+    content: none;
+  }
+  {% comment %} swiper组件样式 {% endcomment %}
+
+  @media(max-width:1000px){
+    .section-home-athletes .athletes-content {
+      max-width: 350px;
+    }
+    .section-home-athletes .athletes-content .more-btn {
+      margin-bottom: 20px;
+    }
+  }
+  @media(max-width:768px){
+    .section-home-athletes {
+      margin-bottom: 80px;
+    }    
+    .section-home-athletes .home-athletes-container h2 {
+      text-align: center;
+      font-size: var(--fontSize-24, 24px);
+      line-height: 120%;
+      margin-bottom: 32px;
+    }
+    .section-home-athletes .athletes-title-list {
+      overflow: auto;
+      margin-bottom: 24px;
+    }
+    .section-home-athletes .title-wrapper {
+      gap: 23px;
+    }
+    .section-home-athletes .title-item {
+      font-size: 18px;
+      padding: 0px 20px 8px 20px;
+    }
+    .section-home-athletes .swiper-slide.black-slide .athletes-content {
+      --athletes-text: #fff;
+      --athletes-border: #ffffff80;
+      --athletes-bg: #ffffff40;
+    }
+    .section-home-athletes .athletes-content {
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+      max-width: 311px;
+      text-align: center;
+    }
+    .section-home-athletes .athletes-content .athletes-content-title {
+      font-size: var(--fontSize-24, 24px);
+      line-height: 120%;
+      margin-bottom: 6px;
+    }
+    .section-home-athletes .athletes-content .athletes-content-content {
+      font-size: 15px;
+    }
+    .section-home-athletes .athletes-content .more-btn {
+      padding: 6px 27px;
+    }
+    .section-home-athletes .product-btn {
+      position: absolute;
+      bottom: 24px;
+      padding: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9;
+      width: 100%;
+      max-width: 207px;
+    }
+    .section-home-athletes .product-btn .product-name {
+      margin: 0px 10px 2px 0px;
+      font-size: 13px;
+    }
+    .section-home-athletes .product-btn .feature-row__image-wrapper {
+      width: 48px;
+      height: 48px;
+    }
+    .section-home-athletes .product-btn .product-price {
+      font-size: 12px;
+    }
+    .section-home-athletes .product-btn.product-btn-mb {
+      display: flex!important;
+    }
+    .section-home-athletes .common-swiper-media {
+      margin-top: 24px;
+    }
+  }
+
+</style>
+
+<div class="section-home-athletes">
+  <div class="home-athletes-container page-width">
+      <h2>Trusted by Athletes</h2>
+      <input class="submitHome" value="发表评论" type="button">
+      {% assign all_category = section.settings.category | split:',' %}
+      <div class="athletes-title-list">
+        <div class="title-wrapper">
+          {% for current_category in all_category %}
+            <h3 class="title-item title-item-1" data-title="{{ current_category }}">{{ current_category }}</h3>
+          {% endfor %}
+          {% comment %} <h3 class="title-item title-item-1 active" data-index="1" data-title="Marathon">Marathon</h3>
+          <h3 class="title-item title-item-2" data-index="2" data-title="Trail">Trail Running</h3>
+          <h3 class="title-item title-item-3" data-index="3" data-title="Triathlon">Triathlon</h3> {% endcomment %}
+        </div>
+      </div>
+
+      {% comment %} 轮播部分 {% endcomment %}
+      <div class="swiper-content-wrapper">
+
+        {% for current_category in all_category %}
+          <div class="swiper-container swiper-container-product-card swiper swiper-container-product-card-{{ forloop.index }} {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index }}">
+
+            <div class="swiper-wrapper">
+
+              {% for block in section.blocks %}
+
+              {% if block.settings.product_category contains current_category %}
+                {% assign product = block.settings.product %}
+                <div class="swiper-slide {{ block.settings.custom_css }}">
+                  <div class="athletes-content">{{ block.settings.product_category }}</div>
+                  <a class="product-btn hide-mb" href="{{ product.url }}">
+                    {% comment %} <img src="{{ block.settings.product_img | image_url }}"> {% endcomment %}
+                    {% render 'image-element', image: block.settings.product_img %}
+                  </a>
+                </div>
+              {% endif %}
+
+              {% endfor %}
+            </div>
+
+            {% comment %} 组件 {% endcomment %}
+            <div class="common-swiper-media">
+
+              <div class="swiper-pagination-product-card swiper-pagination common-swiper-pagination swiper-pagination-product-card-{{forloop.index}} {% if forloop.first %}active{% endif %}" data-index="{{ forloop.index }}"></div>
+
+              <div class="common-swiper-button-container">
+
+                <div class="common-swiper-button swiper-button swiper-button-prev popular-button-prev popular-button-prev-{{ forloop.index }}" aria-label="Previous slide">
+                  <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="common-arrow-svg">
+                    <rect x="36" y="36" width="36" height="36" rx="18" transform="rotate(-180 36 36)" fill="#E5E7EB"/>
+                    <path d="M19.7009 10.4217L12.034 17.9999L19.6987 25.5781L20.8906 24.3862L14.4179 17.9999L20.8906 11.6136L19.7009 10.4217Z" fill="#404040"/>
+                  </svg>
+                </div>
+
+                <div class="common-swiper-button swiper-button swiper-button-next popular-button-next popular-button-next-{{ forloop.index }}" aria-label="Next slide">
+                  <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" class="common-arrow-svg">
+                    <rect width="36" height="36" rx="18" fill="#E5E7EB"/>
+                    <path d="M16.2991 25.5783L23.966 18.0001L16.3013 10.4219L15.1094 11.6138L21.5821 18.0001L15.1094 24.3864L16.2991 25.5783Z" fill="#404040"/>
+                  </svg>
+                </div>
+
+              </div>
+
+            </div>
+
+
+
+          </div>
+        {% endfor %}      
+
+      </div>
+
+  </div>
+</div>
+{{ 'swiper.js' | asset_url | script_tag }}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+
+    {% for current_category in all_category %}
+    var swiper_product_{{forloop.index}} = new Swiper('.section-home-athletes .swiper-container-product-card-{{forloop.index}}', {
+      spaceBetween: 0,
+      centeredSlides: false,
+      slidesPerView: 1,
+      pagination: {
+        el: '.section-home-athletes .swiper-pagination-product-card-{{forloop.index}}',
+        clickable: true,
+      },
+      navigation: {
+        nextEl: '.section-home-athletes .popular-button-next-{{forloop.index}}',
+        prevEl: '.section-home-athletes .popular-button-prev-{{forloop.index}}',
+      },
+      observer:true,
+      observeParents:true,
+    });
+    {% endfor %}
+
+    const athletesItem = document.querySelectorAll('.athletes-title-list .title-item');
+    const productCard = document.querySelectorAll('.section-home-athletes .swiper-content-wrapper .swiper-container-product-card');
+    {% comment %} console.log(athletesItem,productCard) {% endcomment %}
+    for(let i = 0;i<athletesItem.length;i++){
+      athletesItem[i].setAttribute('index',i);
+      athletesItem[i].addEventListener('click',function(){
+        for(let j = 0;j<athletesItem.length;j++){
+          athletesItem[j].classList.remove('active');
+        }
+        this.classList.add('active');
+
+        for(let k = 0;k<productCard.length;k++){
+          productCard[k].classList.remove('active');
+        }
+        productCard[this.getAttribute('index')].classList.add('active');
+
+      })
+    }
+
+    {% comment %} $(".section-home-athletes .title-item").click(function(){
+      let data_index = $(this).attr("data-index");
+      $(this).addClass("active").siblings().removeClass("active");
+
+      $(".section-home-athletes .swiper-container[data-index="+data_index+"]").addClass("active").siblings().removeClass("active");
+      $(".section-home-athletes .swiper-pagination-product-card").removeClass("active");
+      $(".section-home-athletes .swiper-pagination-product-card[data-index="+data_index+"]").addClass("active");
+      $(".section-home-athletes .swiper-button").removeClass("show");
+      $(".section-home-athletes .popular-button-next-"+data_index+"").addClass("show");
+      $(".section-home-athletes .popular-button-prev-"+data_index+"").addClass("show");
+
+      window.dataLayer.push({ "event_parameters": null });
+      window.dataLayer.push({
+        "event":"ga4Event",
+        "event_name": "select_content_category",
+        "event_parameters":{
+          "button_name": $(this).attr("data-title")
+        }
+      });
+
+    });
+
+
+    $(".section-home-athletes .athletes-content .more-btn").click(function(){
+
+      window.dataLayer.push({ "event_parameters": null });
+      window.dataLayer.push({
+        "event":"ga4Event",
+        "event_name": "select_content",
+        "event_parameters":{
+          "content_type":"Trusted by Athletes",
+          "content_name": $(this).attr("data-title"),
+          "button_name": $(this).text().trim()
+        }
+      });
+
+    })     {% endcomment %}
+
+  })
+
+  
+</script>
+
+
+{% schema %}
+{
+  "name": "home product collection",
+  "class": "sectionAnimate",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "category",
+      "label": "category"
+    },
+
+  ],
+  "blocks":[
+    {
+      "type": "product-card",
+      "name": "Product card",
+      "settings":[
+        {
+          "type": "text",
+          "label": "custom css",
+          "id": "custom_css"
+        },
+        {
+          "type": "text",
+          "label": "product category",
+          "id": "product_category"
+        },
+        {
+          "type": "product",
+          "label": "product",
+          "id": "product"
+        },
+        {
+          "type": "image_picker",
+          "label": "image",
+          "id": "image"
+        },{
+          "type": "image_picker",
+          "label": "image_mb",
+          "id": "image_mb"
+        },
+        {
+          "type": "image_picker",
+          "label": "product_img",
+          "id": "product_img"
+        },
+        {
+          "type": "html",
+          "label": "title",
+          "id": "title"
+        },
+        {
+          "type": "html",
+          "label": "subtitle",
+          "id": "subtitle"
+        },
+        {"type": "color","label": "subtitle color","id": "subtitle_color","default":"#ffffff"},
+        {
+          "type": "html",
+          "label": "content",
+          "id": "content"
+        },        
+        {
+          "type": "text",
+          "label": "product name",
+          "id": "product_name"
+        },        
+        {
+          "type": "text",
+          "label": "product price",
+          "id": "product_price"
+        },       
+        {
+          "type": "url",
+          "label": "athletes link",
+          "id": "athletes_link"
+        },     
+        {
+          "type": "url",
+          "label": "product link",
+          "id": "product_link"
+        }
+      ]
+    }
+  ],
+  "presets":[
+    {
+    "name":"home product collection"
+    }
+  ]
+}
+{% endschema %}

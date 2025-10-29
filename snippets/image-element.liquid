@@ -1,0 +1,25 @@
+{% comment %}
+用法  {% render "image-element",image:product.featured_image,class:"img",alt:"product image",img_url:"600x600" %} （引入尺寸限制）
+ {% render "image-element",image:product.featured_image,class:"img",alt:"product image" %} （无引入尺寸限制）
+{% endcomment %}
+
+{% assign aspect_ratio_set = aspect_ratio | default: image.aspect_ratio %}
+{% assign img_url_set = img_url | default: master %}
+
+<div class="feature-row__image-wrapper {{ class }}" {{ no_src }}>
+    <div style="aspect-ratio: {{ aspect_ratio_set }}" data-image-loading-animation>
+        <div class="feature-row__image">
+            <img 
+              {% if no_src != true %}
+                 src="{{ image | image_url:width:10 }}"
+              {% endif %}
+                 data-src="{{ image | image_url: width:img_url_set }}" 
+                 alt="{{ alt }}" 
+                 sizes="100vw" 
+                 loading="lazy" 
+                 width="{{ image.width }}" 
+                 height="{{ image.height }}" 
+                 class="lazyload">
+        </div>
+    </div>
+</div>
